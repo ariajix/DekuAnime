@@ -558,7 +558,7 @@ public actor AniworldEngine {
                 }
                 
                 var langs: [String] = []
-                let chipPattern = #"class="lang-chip\s+(lang-chip--(?:dub|sub))"[\s\S]*?href="#(icon-flag-[a-z]+)""#
+                let chipPattern = ##"class="lang-chip\s+(lang-chip--(?:dub|sub))"[\s\S]*?href="#(icon-flag-[a-z]+)""##
                 if let chipRegex = try? NSRegularExpression(pattern: chipPattern, options: .caseInsensitive) {
                     let nsBody = trBody as NSString
                     let chipMatches = chipRegex.matches(in: trBody, range: NSRange(location: 0, length: nsBody.length))
