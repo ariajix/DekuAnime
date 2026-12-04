@@ -33,7 +33,7 @@ class AnimeService {
         ("Magie", "magical-girl"),
         ("Romance", "romanze"),
         ("Drama", "drama"),
-        ("Comedy", "komoedie"),
+        ("Comedy", "komodie"),
         ("Slice of Life", "alltagsleben"),
         ("Sci-Fi", "scifi"),
         ("Mecha", "mecha"),

@@ -1047,9 +1047,16 @@ zombieland-saga
     }()
     
     public static func hasGermanDub(slug: String) -> Bool {
-        let clean = slug.replacingOccurrences(of: "/anime/stream/", with: "")
+        var clean = slug.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if let range = clean.range(of: "aniworld.to") {
+            clean = String(clean[range.upperBound...])
+        }
+        clean = clean.replacingOccurrences(of: "/anime/stream/", with: "")
+            .replacingOccurrences(of: "/anime/", with: "")
             .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-            .lowercased()
+        if let firstSeg = clean.split(separator: "/").first {
+            clean = String(firstSeg)
+        }
         return sharedSlugs.contains(clean)
     }
 }

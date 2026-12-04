@@ -12,14 +12,10 @@ public struct MediaItem: Identifiable, Codable, Equatable, Hashable {
     public var tags: [String]
     public var rank: Int? = nil
     public var coverURL: URL? {
-        if !posterUrl.isEmpty && !posterUrl.contains("placeholder") && !posterUrl.contains("anilist.co") {
+        if !posterUrl.isEmpty && !posterUrl.contains("placeholder") && !posterUrl.contains("/public/img/cover/") {
             return URL(string: posterUrl)
         }
-        if !url.isEmpty {
-            let clean = url.replacingOccurrences(of: "/anime/stream/", with: "").trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-            return URL(string: "https://aniworld.to/public/img/cover/\(clean)-poster.jpg")
-        }
-        return URL(string: posterUrl)
+        return nil
     }
     public var posterURL: URL? { coverURL }
     public var subtitle: String { genres.isEmpty ? description : genres }
@@ -131,13 +127,10 @@ public struct Anime: Identifiable, Hashable, Codable {
         self.id = id
         self.title = title
         self.imageName = imageName
-        if let p = posterURL, !p.absoluteString.isEmpty, !p.absoluteString.contains("placeholder") && !p.absoluteString.contains("anilist.co") {
+        if let p = posterURL, !p.absoluteString.isEmpty, !p.absoluteString.contains("placeholder") && !p.absoluteString.contains("/public/img/cover/") {
             self.posterURL = p
-        } else if !url.isEmpty {
-            let clean = url.replacingOccurrences(of: "/anime/stream/", with: "").trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-            self.posterURL = URL(string: "https://aniworld.to/public/img/cover/\(clean)-poster.jpg")
         } else {
-            self.posterURL = posterURL ?? URL(string: "https://aniworld.to/favicon.ico")
+            self.posterURL = nil
         }
         self.synopsis = synopsis
         self.genres = genres
@@ -161,7 +154,7 @@ extension Anime {
             ],
             rank: 1,
             hasGermanDub: true,
-            url: "/anime/stream/solo-leveling"
+            url: "/anime/solo-leveling"
         ),
         Anime(
             title: "Jujutsu Kaisen",
@@ -174,7 +167,7 @@ extension Anime {
             ],
             rank: 2,
             hasGermanDub: true,
-            url: "/anime/stream/jujutsu-kaisen"
+            url: "/anime/jujutsu-kaisen"
         ),
         Anime(
             title: "Demon Slayer",
@@ -187,7 +180,7 @@ extension Anime {
             ],
             rank: 3,
             hasGermanDub: true,
-            url: "/anime/stream/demon-slayer-kimetsu-no-yaiba"
+            url: "/anime/demon-slayer-kimetsu-no-yaiba"
         ),
         Anime(
             title: "Attack on Titan",
@@ -200,7 +193,7 @@ extension Anime {
             ],
             rank: 4,
             hasGermanDub: true,
-            url: "/anime/stream/attack-on-titan"
+            url: "/anime/attack-on-titan"
         ),
         Anime(
             title: "Chainsaw Man",
@@ -212,7 +205,7 @@ extension Anime {
             ],
             rank: 5,
             hasGermanDub: true,
-            url: "/anime/stream/chainsaw-man"
+            url: "/anime/chainsaw-man"
         ),
         Anime(
             title: "One Piece",
@@ -224,7 +217,7 @@ extension Anime {
             ],
             rank: 6,
             hasGermanDub: true,
-            url: "/anime/stream/one-piece"
+            url: "/anime/one-piece"
         ),
         Anime(
             title: "Frieren: Beyond Journey's End",
@@ -236,7 +229,7 @@ extension Anime {
             ],
             rank: 7,
             hasGermanDub: true,
-            url: "/anime/stream/frieren-nach-dem-ende-der-reise"
+            url: "/anime/frieren-nach-dem-ende-der-reise"
         ),
         Anime(
             title: "Bleach: Thousand-Year Blood War",
@@ -248,7 +241,7 @@ extension Anime {
             ],
             rank: 8,
             hasGermanDub: true,
-            url: "/anime/stream/bleach-thousand-year-blood-war"
+            url: "/anime/bleach-thousand-year-blood-war"
         ),
         Anime(
             title: "My Hero Academia",
@@ -260,7 +253,7 @@ extension Anime {
             ],
             rank: 9,
             hasGermanDub: true,
-            url: "/anime/stream/my-hero-academia"
+            url: "/anime/my-hero-academia"
         ),
         Anime(
             title: "Death Note",
@@ -272,7 +265,7 @@ extension Anime {
             ],
             rank: 10,
             hasGermanDub: true,
-            url: "/anime/stream/death-note"
+            url: "/anime/death-note"
         ),
         Anime(
             title: "Naruto Shippuden",
@@ -284,7 +277,7 @@ extension Anime {
             ],
             rank: 11,
             hasGermanDub: true,
-            url: "/anime/stream/naruto-shippuden"
+            url: "/anime/naruto-shippuden"
         ),
         Anime(
             title: "Black Clover",
@@ -296,7 +289,7 @@ extension Anime {
             ],
             rank: 12,
             hasGermanDub: true,
-            url: "/anime/stream/black-clover"
+            url: "/anime/black-clover"
         ),
         Anime(
             title: "Hunter x Hunter",
@@ -308,7 +301,7 @@ extension Anime {
             ],
             rank: 13,
             hasGermanDub: true,
-            url: "/anime/stream/hunter-x-hunter-2011"
+            url: "/anime/hunter-x-hunter-2011"
         ),
         Anime(
             title: "Spy x Family",
@@ -320,7 +313,7 @@ extension Anime {
             ],
             rank: 14,
             hasGermanDub: true,
-            url: "/anime/stream/spy-x-family"
+            url: "/anime/spy-x-family"
         ),
         Anime(
             title: "Blue Lock",
@@ -332,7 +325,7 @@ extension Anime {
             ],
             rank: 15,
             hasGermanDub: true,
-            url: "/anime/stream/blue-lock"
+            url: "/anime/blue-lock"
         ),
         Anime(
             title: "Fullmetal Alchemist: Brotherhood",
@@ -344,7 +337,7 @@ extension Anime {
             ],
             rank: 16,
             hasGermanDub: true,
-            url: "/anime/stream/fullmetal-alchemist-brotherhood"
+            url: "/anime/fullmetal-alchemist-brotherhood"
         ),
         Anime(
             title: "Cyberpunk: Edgerunners",
@@ -356,7 +349,7 @@ extension Anime {
             ],
             rank: 17,
             hasGermanDub: true,
-            url: "/anime/stream/cyberpunk-edgerunners"
+            url: "/anime/cyberpunk-edgerunners"
         ),
         Anime(
             title: "Vinland Saga",
@@ -368,7 +361,7 @@ extension Anime {
             ],
             rank: 18,
             hasGermanDub: true,
-            url: "/anime/stream/vinland-saga"
+            url: "/anime/vinland-saga"
         ),
         Anime(
             title: "Tokyo Ghoul",
@@ -380,7 +373,7 @@ extension Anime {
             ],
             rank: 19,
             hasGermanDub: true,
-            url: "/anime/stream/tokyo-ghoul"
+            url: "/anime/tokyo-ghoul"
         ),
         Anime(
             title: "Sword Art Online",
@@ -392,7 +385,7 @@ extension Anime {
             ],
             rank: 20,
             hasGermanDub: true,
-            url: "/anime/stream/sword-art-online"
+            url: "/anime/sword-art-online"
         ),
         Anime(
             title: "Mushoku Tensei: Jobless Reincarnation",
@@ -404,7 +397,7 @@ extension Anime {
             ],
             rank: 21,
             hasGermanDub: true,
-            url: "/anime/stream/mushoku-tensei-isekai-ittara-honki-dasu"
+            url: "/anime/mushoku-tensei-isekai-ittara-honki-dasu"
         ),
         Anime(
             title: "Re:ZERO - Starting Life in Another World",
@@ -416,7 +409,7 @@ extension Anime {
             ],
             rank: 22,
             hasGermanDub: true,
-            url: "/anime/stream/rezero-starting-life-in-another-world"
+            url: "/anime/rezero-starting-life-in-another-world"
         ),
         Anime(
             title: "Haikyu!!",
@@ -428,7 +421,7 @@ extension Anime {
             ],
             rank: 23,
             hasGermanDub: true,
-            url: "/anime/stream/haikyu"
+            url: "/anime/haikyu"
         ),
         Anime(
             title: "Hell's Paradise",
@@ -440,7 +433,7 @@ extension Anime {
             ],
             rank: 24,
             hasGermanDub: true,
-            url: "/anime/stream/hells-paradise"
+            url: "/anime/hells-paradise"
         ),
         Anime(
             title: "Classroom of the Elite",
@@ -452,7 +445,7 @@ extension Anime {
             ],
             rank: 25,
             hasGermanDub: true,
-            url: "/anime/stream/classroom-of-the-elite"
+            url: "/anime/classroom-of-the-elite"
         ),
         Anime(
             title: "Kaiju No. 8",
@@ -464,7 +457,7 @@ extension Anime {
             ],
             rank: 26,
             hasGermanDub: true,
-            url: "/anime/stream/kaiju-no-8"
+            url: "/anime/kaiju-no-8"
         ),
         Anime(
             title: "Mashle: Magic and Muscles",
@@ -476,7 +469,7 @@ extension Anime {
             ],
             rank: 27,
             hasGermanDub: true,
-            url: "/anime/stream/mashle-magic-and-muscles"
+            url: "/anime/mashle-magic-and-muscles"
         ),
         Anime(
             title: "Steins;Gate",
@@ -488,7 +481,7 @@ extension Anime {
             ],
             rank: 28,
             hasGermanDub: true,
-            url: "/anime/stream/steinsgate"
+            url: "/anime/steinsgate"
         ),
         Anime(
             title: "Code Geass",
@@ -500,7 +493,7 @@ extension Anime {
             ],
             rank: 29,
             hasGermanDub: true,
-            url: "/anime/stream/code-geass"
+            url: "/anime/code-geass"
         ),
         Anime(
             title: "Oshi no Ko",
@@ -512,7 +505,7 @@ extension Anime {
             ],
             rank: 30,
             hasGermanDub: true,
-            url: "/anime/stream/mein-star-oshi-no-ko"
+            url: "/anime/mein-star-oshi-no-ko"
         ),
         Anime(
             title: "DanMachi",
@@ -524,7 +517,7 @@ extension Anime {
             ],
             rank: 31,
             hasGermanDub: true,
-            url: "/anime/stream/danmachi"
+            url: "/anime/danmachi"
         )
     ]
 }

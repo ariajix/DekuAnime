@@ -57,16 +57,12 @@ class SearchViewModel: ObservableObject {
                        !popular.isEmpty {
                         items = popular
                     } else {
-                        // 2. High-quality curated items with reliable AniWorld cover CDN paths
+                        // 2. Curated fallback if offline
                         items = Anime.curatedList.prefix(24).map { anime in
-                            let cleanSlug = anime.url
-                                .replacingOccurrences(of: "/anime/stream/", with: "")
-                                .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-                            let realPoster = "https://aniworld.to/public/img/cover/\(cleanSlug)-poster.jpg"
                             return MediaItem(
                                 title: anime.title,
                                 url: anime.url,
-                                posterUrl: realPoster,
+                                posterUrl: anime.posterURL?.absoluteString ?? "",
                                 description: anime.synopsis,
                                 genres: anime.genres.joined(separator: ", "),
                                 site: "aniworld",
@@ -170,13 +166,10 @@ struct AnimeGridItem: View {
     let anime: SearchAnime
     
     private var resolvedImageURL: URL? {
-        if let u = anime.imageURL, !u.absoluteString.isEmpty, !u.absoluteString.contains("placeholder") {
+        if let u = anime.imageURL, !u.absoluteString.isEmpty, !u.absoluteString.contains("placeholder"), !u.absoluteString.contains("/public/img/cover/") {
             return u
         }
-        let cleanSlug = anime.url
-            .replacingOccurrences(of: "/anime/stream/", with: "")
-            .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-        return URL(string: "https://aniworld.to/public/img/cover/\(cleanSlug)-poster.jpg")
+        return nil
     }
     
     var body: some View {
