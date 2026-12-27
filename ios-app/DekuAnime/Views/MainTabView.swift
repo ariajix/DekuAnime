@@ -4,16 +4,16 @@ import SwiftUI
 private enum Tab: Int, CaseIterable {
     case start = 0
     case genres
+    case calendar
     case watchlist
-    case chronik
     case search
     
     var title: String {
         switch self {
         case .start: return "Start"
         case .genres: return "Genres"
+        case .calendar: return "Kalender"
         case .watchlist: return "Bibliothek"
-        case .chronik: return "Chronik"
         case .search: return "Suche"
         }
     }
@@ -22,8 +22,8 @@ private enum Tab: Int, CaseIterable {
         switch self {
         case .start: return "house.fill"
         case .genres: return "square.grid.2x2.fill"
+        case .calendar: return "calendar"
         case .watchlist: return "bookmark.fill"
-        case .chronik: return "clock.arrow.circlepath"
         case .search: return "magnifyingglass"
         }
     }
@@ -58,10 +58,10 @@ struct MainTabView: View {
                         HomeView(isGermanDub: isGermanDub)
                     case .genres:
                         GenresView()
+                    case .calendar:
+                        CalendarView()
                     case .watchlist:
                         WatchlistView()
-                    case .chronik:
-                        HistoryView()
                     case .search:
                         SearchView()
                     }

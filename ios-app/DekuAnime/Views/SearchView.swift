@@ -146,7 +146,11 @@ struct SearchView: View {
                 ScrollView {
                     LazyVGrid(columns: columns, spacing: 12) {
                         ForEach(vm.results) { item in
-                            let targetAnime = Anime.curatedList.first(where: { $0.url == item.url || $0.title.localizedCaseInsensitiveContains(item.title) }) ?? Anime(title: item.title, posterURL: item.imageURL, url: item.url)
+                            let targetAnime = Anime(
+                                title: item.title,
+                                posterURL: item.imageURL,
+                                url: item.url
+                            )
                             NavigationLink(destination: DetailView(anime: targetAnime)) {
                                 AnimeGridItem(anime: item)
                             }

@@ -2,9 +2,17 @@ import SwiftUI
 
 // MARK: - WatchlistView
 struct WatchlistView: View {
+    private enum LibrarySection: String, CaseIterable {
+        case watchlist = "Bibliothek"
+        case history = "Verlauf"
+    }
+
     @StateObject private var storage = StorageService.shared
+    @State private var selectedSection: LibrarySection = .watchlist
     @State private var showingDeleteConfirmation = false
     @State private var itemToDelete: AnimeItem?
+
+    private let accent = Color(hex: "#10B981")
 
     private let columns = [
         GridItem(.flexible(), spacing: 10),
@@ -14,17 +22,23 @@ struct WatchlistView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 14) {
                 header
-                if storage.watchlistAnimes.isEmpty {
-                    emptyState
+                subCategoryPicker
+
+                if selectedSection == .watchlist {
+                    if storage.watchlistAnimes.isEmpty {
+                        emptyState
+                    } else {
+                        grid
+                    }
                 } else {
-                    grid
+                    HistoryContentView()
                 }
             }
-            .padding(.horizontal, 16)
+            .background(Color(hex: "#090B10").ignoresSafeArea())
             .navigationTitle("")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarHidden(true)
         }
         .alert("Eintrag entfernen?", isPresented: $showingDeleteConfirmation, actions: {
             Button("Abbrechen", role: .cancel) { itemToDelete = nil }
@@ -41,8 +55,41 @@ struct WatchlistView: View {
     private var header: some View {
         Text("Meine Bibliothek")
             .font(.title2.bold())
-            .foregroundStyle(.primary)
+            .foregroundColor(.white)
+            .padding(.horizontal, 16)
+            .padding(.top, 6)
             .accessibilityAddTraits(.isHeader)
+    }
+
+    // MARK: - Top Subcategory Switch (Bibliothek | Verlauf)
+    private var subCategoryPicker: some View {
+        HStack(spacing: 8) {
+            ForEach(LibrarySection.allCases, id: \.self) { section in
+                let isSelected = selectedSection == section
+                Button {
+                    withAnimation(.easeInOut(duration: 0.18)) {
+                        selectedSection = section
+                    }
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: section == .watchlist ? "bookmark.fill" : "clock.arrow.circlepath")
+                            .font(.caption.bold())
+                        Text(section.rawValue)
+                            .font(.subheadline.bold())
+                    }
+                    .foregroundColor(isSelected ? .black : .white.opacity(0.8))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 9)
+                    .background(isSelected ? accent : Color(hex: "#141824"))
+                    .cornerRadius(10)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 10)
+                            .stroke(isSelected ? accent : Color.white.opacity(0.08), lineWidth: 1)
+                    )
+                }
+            }
+        }
+        .padding(.horizontal, 16)
     }
 
     // MARK: - Empty State
@@ -58,6 +105,7 @@ struct WatchlistView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
+        .padding(.horizontal, 16)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
@@ -75,6 +123,7 @@ struct WatchlistView: View {
                     .buttonStyle(.plain)
                 }
             }
+            .padding(.horizontal, 16)
             .animation(.default, value: storage.watchlistAnimes)
         }
         .navigationDestination(for: AnimeItem.self) { anime in

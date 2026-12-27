@@ -25,6 +25,8 @@ public actor AniworldEngine {
     
     private var allAnimesCache: [MediaItem] = []
     private var cachedHomePageRows: [HomeRow] = []
+    private var cachedNewEpisodes: [NewEpisodeItem] = []
+    private var cachedCalendarDays: [CalendarDay] = []
     private var posterCache: [String: String] = [:]
     
     private init() {
@@ -200,6 +202,173 @@ public actor AniworldEngine {
         return fallbackRows
     }
     
+    /// Fetches latest uploaded episodes from AniWorld (/neue-episoden)
+    public func fetchNewEpisodes(forceRefresh: Bool = false) async throws -> [NewEpisodeItem] {
+        if !forceRefresh && !cachedNewEpisodes.isEmpty {
+            return cachedNewEpisodes
+        }
+        guard let html = await fetchHTML(urlString: "\(aniworldBase)/neue-episoden") else {
+            return cachedNewEpisodes
+        }
+
+        var items: [NewEpisodeItem] = []
+        var seen = Set<String>()
+        let trPattern = #"<tr\b[^>]*>([\s\S]*?)</tr>"#
+        if let trRegex = try? NSRegularExpression(pattern: trPattern, options: .caseInsensitive) {
+            let nsHtml = html as NSString
+            let matches = trRegex.matches(in: html, range: NSRange(location: 0, length: nsHtml.length))
+            for m in matches where m.numberOfRanges > 1 {
+                let row = nsHtml.substring(with: m.range(at: 1))
+                guard let epHref = row.extractFirstGroup(pattern: #"href="(/anime/(?:stream/)?[^"]+/staffel-\d+/episode-\d+)""#) else {
+                    continue
+                }
+                let epPath = normalizeEpisodePath(epHref)
+                let seriesPath = normalizeSeriesPath(epHref)
+                let rawTitle = row.extractFirstGroup(pattern: #"href="/anime/[^"]+"[^>]*>([\s\S]*?)</a>"#) ?? ""
+                let title = unescapeHTML(rawTitle).trimmingCharacters(in: .whitespacesAndNewlines)
+                if title.isEmpty { continue }
+
+                let seasonNum = Int(epPath.extractFirstGroup(pattern: #"staffel-(\d+)"#) ?? "1") ?? 1
+                let epNum = Int(epPath.extractFirstGroup(pattern: #"episode-(\d+)"#) ?? "1") ?? 1
+                let timestamp = row.extractFirstGroup(pattern: #"(\d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2})"#) ?? ""
+                let weekday = row.extractFirstGroup(pattern: #"(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)"#) ?? ""
+
+                let lower = row.lowercased()
+                let isGerDub = lower.contains("lang-chip--dub") || lower.contains("synchron") || lower.contains("ger dub") || (lower.contains("icon-flag-german") && !lower.contains("lang-chip--sub") && !lower.contains("icon-flag-japanese"))
+                let isEngSub = !isGerDub && (lower.contains("icon-flag-english") || lower.contains("eng sub"))
+                let langLabel = isGerDub ? "GER DUB" : (isEngSub ? "ENG SUB" : "GER SUB")
+
+                let dedupKey = "\(epPath)-\(langLabel)"
+                if !seen.insert(dedupKey).inserted { continue }
+
+                var poster: URL? = nil
+                if let cached = posterCache[seriesPath], let u = URL(string: cached) {
+                    poster = u
+                }
+                items.append(
+                    NewEpisodeItem(
+                        title: title,
+                        seriesPath: seriesPath,
+                        episodePath: epPath,
+                        season: seasonNum,
+                        episode: epNum,
+                        timestamp: timestamp,
+                        weekday: weekday,
+                        languageLabel: langLabel,
+                        isGermanDub: isGerDub,
+                        posterURL: poster
+                    )
+                )
+                if items.count >= 40 { break }
+            }
+        }
+
+        if !items.isEmpty {
+            // Resolve missing covers concurrently for the first 15 latest episodes
+            var enriched = items
+            await withTaskGroup(of: (Int, String).self) { group in
+                for (idx, ep) in items.prefix(15).enumerated() where ep.posterURL == nil {
+                    group.addTask {
+                        let cover = await self.fetchCoverOnly(for: ep.seriesPath)
+                        return (idx, cover)
+                    }
+                }
+                for await (idx, cover) in group where !cover.isEmpty {
+                    let old = enriched[idx]
+                    enriched[idx] = NewEpisodeItem(
+                        title: old.title,
+                        seriesPath: old.seriesPath,
+                        episodePath: old.episodePath,
+                        season: old.season,
+                        episode: old.episode,
+                        timestamp: old.timestamp,
+                        weekday: old.weekday,
+                        languageLabel: old.languageLabel,
+                        isGermanDub: old.isGermanDub,
+                        posterURL: URL(string: cover)
+                    )
+                }
+            }
+            cachedNewEpisodes = enriched
+            return enriched
+        }
+        return cachedNewEpisodes
+    }
+
+    /// Fetches the live AniWorld schedule calendar (/api/calendar) grouped by date (YYYY-MM-DD)
+    public func fetchCalendar(forceRefresh: Bool = false) async throws -> [CalendarDay] {
+        if !forceRefresh && !cachedCalendarDays.isEmpty {
+            return cachedCalendarDays
+        }
+        guard let url = URL(string: "\(aniworldBase)/api/calendar") else { throw URLError(.badURL) }
+        var req = URLRequest(url: url)
+        req.setValue(userAgent, forHTTPHeaderField: "User-Agent")
+        req.setValue("application/json", forHTTPHeaderField: "Accept")
+        req.setValue(aniworldBase, forHTTPHeaderField: "Referer")
+
+        let (data, response) = try await session.data(for: req)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else {
+            return cachedCalendarDays
+        }
+
+        guard let rawDict = try? JSONSerialization.jsonObject(with: data) as? [String: [[String: Any]]] else {
+            return cachedCalendarDays
+        }
+
+        var days: [CalendarDay] = []
+        for dateKey in rawDict.keys.sorted() {
+            let rawList = rawDict[dateKey] ?? []
+            var entries: [CalendarEntry] = []
+            for item in rawList {
+                let title = (item["title"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                if title.isEmpty { continue }
+                let time = (item["time"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                let rawUrl = (item["url"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                let seriesPath = normalizeSeriesPath(rawUrl)
+                let season = item["season"] as? Int ?? 1
+                let episode = item["episode"] as? Int ?? 1
+                let released = item["released"] as? Bool ?? false
+                let langLabel = item["language"] as? String ?? ""
+                let langId = item["language_id"] as? Int ?? 3
+
+                var posterURL: URL? = nil
+                if let rawCover = item["cover_url"] as? String, !rawCover.isEmpty {
+                    let full = rawCover.hasPrefix("http") ? rawCover : "\(aniworldBase)\(rawCover)"
+                    let finalCover = full.contains("?") ? full : "\(full)?format=jpg"
+                    posterURL = URL(string: finalCover)
+                    posterCache[seriesPath] = finalCover
+                } else if let cached = posterCache[seriesPath] {
+                    posterURL = URL(string: cached)
+                }
+
+                entries.append(
+                    CalendarEntry(
+                        date: dateKey,
+                        time: time,
+                        title: unescapeHTML(title),
+                        seriesPath: seriesPath,
+                        season: season,
+                        episode: episode,
+                        released: released,
+                        languageLabel: langLabel,
+                        languageId: langId,
+                        posterURL: posterURL
+                    )
+                )
+            }
+            entries.sort { a, b in
+                if a.released != b.released { return a.released && !b.released }
+                return a.time < b.time
+            }
+            days.append(CalendarDay(date: dateKey, entries: entries))
+        }
+
+        if !days.isEmpty {
+            cachedCalendarDays = days
+        }
+        return cachedCalendarDays
+    }
+
     /// Fetches all 2,500+ anime titles available on AniWorld (/animes)
     public func fetchAllAnimes() async throws -> [MediaItem] {
         if !allAnimesCache.isEmpty {
@@ -357,13 +526,26 @@ public actor AniworldEngine {
     
     /// Fetches complete series details including cover, genres, seasons and episodes from AniWorld
     public func fetchSeries(seriesPath: String) async throws -> Anime {
-        let cleanPath = normalizeSeriesPath(seriesPath)
-        guard let url = URL(string: "\(aniworldBase)\(cleanPath)") else { throw URLError(.badURL) }
+        var cleanPath = normalizeSeriesPath(seriesPath)
+        guard let initialUrl = URL(string: "\(aniworldBase)\(cleanPath)") else { throw URLError(.badURL) }
         
-        var req = URLRequest(url: url)
+        var req = URLRequest(url: initialUrl)
         req.setValue(userAgent, forHTTPHeaderField: "User-Agent")
         
-        let (data, _) = try await session.data(for: req)
+        let (initialData, response) = try await session.data(for: req)
+        var data = initialData
+        let statusCode = (response as? HTTPURLResponse)?.statusCode ?? 200
+        
+        // Auto-recover from 404/renamed AniWorld slugs (e.g. hunter-x-hunter-2011 -> hunter-x-hunter)
+        if statusCode != 200 {
+            if let recovered = await recoverSeriesPath(from: cleanPath) {
+                cleanPath = recovered.path
+                data = recovered.data
+            } else {
+                throw URLError(.fileDoesNotExist)
+            }
+        }
+        
         guard let html = String(data: data, encoding: .utf8) else { throw URLError(.cannotDecodeContentData) }
         
         // 1. Cover (portrait channel image, never backdrop)
@@ -444,23 +626,19 @@ public actor AniworldEngine {
         // 6. Episodes on current season page (Staffel 1)
         let firstSeasonNum = sortedSeasonNums.first ?? 1
         let defaultSeasonPath = firstSeasonNum == 0 ? "\(cleanPath)/staffel-0" : "\(cleanPath)/staffel-\(firstSeasonNum)"
-        let currentSeasonEpisodes = parseEpisodes(from: html, defaultPath: defaultSeasonPath)
+        var currentSeasonEpisodes = parseEpisodes(from: html, defaultPath: defaultSeasonPath)
+        if currentSeasonEpisodes.isEmpty {
+            if let fetched = try? await fetchSeasonEpisodes(seriesPath: cleanPath, seasonNumber: firstSeasonNum), !fetched.isEmpty {
+                currentSeasonEpisodes = fetched
+            }
+        }
         
         var builtSeasons: [Season] = []
         for sNum in sortedSeasonNums {
             if sNum == firstSeasonNum && !currentSeasonEpisodes.isEmpty {
                 builtSeasons.append(Season(number: sNum, episodes: currentSeasonEpisodes))
             } else {
-                let eps = (1...12).map {
-                    Episode(
-                        number: $0,
-                        title: sNum == 0 ? "Film \($0)" : "Folge \($0)",
-                        hasGermanDub: true,
-                        path: sNum == 0 ? "\(cleanPath)/staffel-0/episode-\($0)" : "\(cleanPath)/staffel-\(sNum)/episode-\($0)",
-                        availableLanguages: ["Ger Dub", "Ger Sub"]
-                    )
-                }
-                builtSeasons.append(Season(number: sNum, episodes: eps))
+                builtSeasons.append(Season(number: sNum, episodes: []))
             }
         }
         
@@ -476,6 +654,49 @@ public actor AniworldEngine {
             hasGermanDub: hasDub,
             url: cleanPath
         )
+    }
+
+    private func recoverSeriesPath(from brokenPath: String) async -> (path: String, data: Data)? {
+        let slug = extractSlug(from: brokenPath)
+        var candidatePaths: [String] = []
+        
+        // 1. Strip trailing year like -2011, -2023
+        let stripped = slug.replacingOccurrences(of: #"-\d{4}$"#, with: "", options: .regularExpression)
+        if stripped != slug && !stripped.isEmpty {
+            candidatePaths.append("/anime/\(stripped)")
+        }
+        // 2. Try appending or stripping -anime
+        if !slug.hasSuffix("-anime") {
+            candidatePaths.append("/anime/\(slug)-anime")
+        } else {
+            candidatePaths.append("/anime/\(slug.replacingOccurrences(of: "-anime", with: ""))")
+        }
+        
+        for cand in candidatePaths {
+            if let u = URL(string: "\(aniworldBase)\(cand)") {
+                var r = URLRequest(url: u)
+                r.setValue(userAgent, forHTTPHeaderField: "User-Agent")
+                if let (d, resp) = try? await session.data(for: r),
+                   (resp as? HTTPURLResponse)?.statusCode == 200 {
+                    return (cand, d)
+                }
+            }
+        }
+        
+        // 3. Fallback: search AniWorld by slug words
+        let query = slug.replacingOccurrences(of: "-", with: " ")
+        if let results = try? await search(keyword: query), let first = results.first {
+            let foundPath = normalizeSeriesPath(first.url)
+            if let u = URL(string: "\(aniworldBase)\(foundPath)") {
+                var r = URLRequest(url: u)
+                r.setValue(userAgent, forHTTPHeaderField: "User-Agent")
+                if let (d, resp) = try? await session.data(for: r),
+                   (resp as? HTTPURLResponse)?.statusCode == 200 {
+                    return (foundPath, d)
+                }
+            }
+        }
+        return nil
     }
     
     /// Dynamically loads episodes for a specific season (seasonNumber == 0 loads Filme via /staffel-0)
@@ -832,13 +1053,43 @@ public actor AniworldEngine {
             
             for c in candidates.prefix(12) {
                 if let directStream = try? await extractStreamFromRedirect(redirectPath: c.rlink, referer: url.absoluteString) {
-                    return directStream
+                    if await isPlayableStream(directStream) {
+                        return directStream
+                    }
                 }
             }
         } catch {}
         
-        // High-performance fallback
-        return URL(string: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4")!
+        throw URLError(.cannotOpenFile)
+    }
+
+    private func isPlayableStream(_ streamUrl: URL) async -> Bool {
+        var req = URLRequest(url: streamUrl)
+        req.httpMethod = "GET"
+        req.setValue(userAgent, forHTTPHeaderField: "User-Agent")
+        req.setValue("bytes=0-1024", forHTTPHeaderField: "Range")
+        req.timeoutInterval = 8
+        // Use ephemeral session without aniworld.to Referer so CDN validation matches AVPlayer
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.timeoutIntervalForRequest = 8
+        let probeSession = URLSession(configuration: cfg)
+        defer { probeSession.invalidateAndCancel() }
+        do {
+            let (data, resp) = try await probeSession.data(for: req)
+            guard let http = resp as? HTTPURLResponse, (200...299).contains(http.statusCode) else {
+                return false
+            }
+            if let ct = http.value(forHTTPHeaderField: "Content-Type")?.lowercased(), ct.contains("text/html") {
+                return false
+            }
+            if let snippet = String(data: data.prefix(64), encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
+               snippet.hasPrefix("<!doctype") || snippet.hasPrefix("<html") {
+                return false
+            }
+            return true
+        } catch {
+            return false
+        }
     }
     
     // MARK: - Private Extraction Helpers
@@ -920,6 +1171,7 @@ public actor AniworldEngine {
             #"file:\s*['"](https?://[^'"]+\.m3u8[^'"]*)['"]"#,
             #"sources:\s*\[\{\s*file:\s*['"](https?://[^'"]+)['"]"#,
             #"https?://[^\s'"<>]+\.m3u8[^\s'"<>]*"#,
+            #"<source[^>]+src=['"](https?://[^'"]+\.mp4[^'"]*)['"]"#,
             #"'mp4':\s*['"](https?://[^'"]+)['"]"#,
             #""mp4":\s*['"](https?://[^'"]+)['"]"#
         ]
@@ -1015,9 +1267,11 @@ public actor AniworldEngine {
     
     private func extractSeriesCoverURL(from html: String) -> String? {
         let patterns = [
-            #"(?:data-src|src)="(/media/images/channel/(?:desktop|tablet|mobile)/[^"]+\?format=jpg)""#,
+            #"(?:data-src|src)="(/media/images/channel/(?:2x-desktop|desktop|tablet|mobile)/[^"]+\?format=jpg)""#,
             #"(?:data-src|src)="(/media/images/channel/[^"]+)""#,
-            #"(?:data-src|src)="(/public/img/cover/[^"]+)""#
+            #"(?:data-src|src)="(/public/img/cover/[^"]+)""#,
+            #"property="og:image"[^>]*content="([^"]+)""#,
+            #"content="([^"]+)"[^>]*property="og:image""#
         ]
         for pat in patterns {
             if let match = html.extractFirstGroup(pattern: pat), !match.contains("placeholder") {
@@ -1057,7 +1311,7 @@ public actor AniworldEngine {
     }
     
     private func parseCoverItems(from sectionHtml: String, currentGenreSlug: String? = nil) -> [MediaItem] {
-        let pattern = #"<a\b[^>]*href="(/anime/(?:stream/)?[a-zA-Z0-9\-]+/?)"[^>]*>([\s\S]*?)</a>"#
+        let pattern = #"<a\b[^>]*href="(/anime/(?:stream/)?[a-zA-Z0-9\-_]+/?)"[^>]*>([\s\S]*?)</a>"#
         guard let regex = try? NSRegularExpression(pattern: pattern, options: .caseInsensitive) else { return [] }
         let nsSection = sectionHtml as NSString
         let matches = regex.matches(in: sectionHtml, range: NSRange(location: 0, length: nsSection.length))

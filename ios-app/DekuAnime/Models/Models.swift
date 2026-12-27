@@ -146,7 +146,7 @@ extension Anime {
     public static let curatedList: [Anime] = [
         Anime(
             title: "Solo Leveling",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151807-312948.png"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/solo-leveling-62uxeqcb?format=jpg"),
             synopsis: "Vor zehn Jahren öffneten sich Tore zu einer anderen Dimension. Sung Jin-woo, der schwächste Jäger aller Zeiten, erwacht nach einem tödlichen Dungeon mit einer geheimnisvollen Quest.",
             genres: ["Action", "Fantasy", "Abenteuer", "Ger Dub"],
             seasons: [
@@ -158,7 +158,7 @@ extension Anime {
         ),
         Anime(
             title: "Jujutsu Kaisen",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-bbBWj4pEFseh.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/g5lok5lxsaex9nw-1796190922?format=jpg"),
             synopsis: "Yuji Itadori betritt die düstere Welt der Jujutsu-Zauberer und Flüche, nachdem er einen verfluchten Finger von Sukuna verschluckt.",
             genres: ["Action", "Fighting-Shounen", "Fantasy", "Ger Dub"],
             seasons: [
@@ -167,11 +167,11 @@ extension Anime {
             ],
             rank: 2,
             hasGermanDub: true,
-            url: "/anime/jujutsu-kaisen"
+            url: "/anime/jujutsu-kaisen-anime"
         ),
         Anime(
             title: "Demon Slayer",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-PEn1CTDYwgvr.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/demon-slayer-kimetsu-no-yaiba-f1pa7lam?format=jpg"),
             synopsis: "Tanjiro Kamado kämpft gegen Dämonen, um seine verwandelte Schwester Nezuko wieder in einen Menschen zu verwandeln.",
             genres: ["Action", "Fighting-Shounen", "Fantasy", "Ger Dub"],
             seasons: [
@@ -197,7 +197,7 @@ extension Anime {
         ),
         Anime(
             title: "Chainsaw Man",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127230-FloCoGoZOAOH.png"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/chainsaw-man-9piqqemy?format=jpg"),
             synopsis: "Denji schließt einen Pakt mit dem Kettensägen-Teufel Pochita und wird als Chainsaw Man zum Teufelsjäger für die öffentliche Sicherheit.",
             genres: ["Action", "Horror", "Fighting-Shounen", "Ger Dub"],
             seasons: [
@@ -209,7 +209,7 @@ extension Anime {
         ),
         Anime(
             title: "One Piece",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-YCDoj1EkASI2.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/one-piece-9kyn5uip?format=jpg"),
             synopsis: "Monkey D. Ruffy sticht in See, um mit seiner Strohhutbande das legendäre One Piece zu finden und Piratenkönig zu werden.",
             genres: ["Abenteuer", "Fighting-Shounen", "Komödie", "Ger Dub"],
             seasons: [
@@ -221,7 +221,7 @@ extension Anime {
         ),
         Anime(
             title: "Frieren: Beyond Journey's End",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-n1fmjvsr0nTY.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/frieren-beyond-journeys-end-38447v5y?format=jpg"),
             synopsis: "Die langlebige Elfenmagierin Frieren beginnt nach dem Tod des Helden Himmel eine Reise, um die Herzen der Menschen zu verstehen.",
             genres: ["Fantasy", "Abenteuer", "Drama", "Ger Dub"],
             seasons: [
@@ -229,11 +229,11 @@ extension Anime {
             ],
             rank: 7,
             hasGermanDub: true,
-            url: "/anime/frieren-nach-dem-ende-der-reise"
+            url: "/anime/frieren-beyond-journeys-end"
         ),
         Anime(
             title: "Bleach: Thousand-Year Blood War",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114446-kX0pPtE04a1i.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/bleach-krv5yy9n?format=jpg"),
             synopsis: "Der finale Krieg zwischen den Shinigami und den wiederauferstandenen Quincy unter Yhwach beginnt.",
             genres: ["Action", "Fighting-Shounen", "Fantasy", "Ger Dub"],
             seasons: [
@@ -241,11 +241,11 @@ extension Anime {
             ],
             rank: 8,
             hasGermanDub: true,
-            url: "/anime/bleach-thousand-year-blood-war"
+            url: "/anime/bleach"
         ),
         Anime(
             title: "My Hero Academia",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21459-oBM71on7467w.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/my-hero-academia-anime-1x8ygbyh?format=jpg"),
             synopsis: "Izuku Midoriya träumt davon, an der UA High der größte Held der Welt zu werden, obwohl er ohne Spezialität geboren wurde.",
             genres: ["Action", "Fighting-Shounen", "Superkräfte", "Ger Dub"],
             seasons: [
@@ -253,11 +253,11 @@ extension Anime {
             ],
             rank: 9,
             hasGermanDub: true,
-            url: "/anime/my-hero-academia"
+            url: "/anime/my-hero-academia-anime"
         ),
         Anime(
             title: "Death Note",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1535-lawCwhqn94aP.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/death-note-ygot342b?format=jpg"),
             synopsis: "Light Yagami findet ein übernatürliches Notizbuch und versucht, eine Welt frei von Verbrechen zu erschaffen, verfolgt von L.",
             genres: ["Mystery", "Psychodrama", "Thriller", "Ger Dub"],
             seasons: [
@@ -269,7 +269,7 @@ extension Anime {
         ),
         Anime(
             title: "Naruto Shippuden",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1735-eOIXq1hXJ2iO.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/naruto-shippuden-0xwhi4ob?format=jpg"),
             synopsis: "Naruto Uzumaki kehrt nach Jahren des Trainings nach Konohagakure zurück, um Sasuke vor den Akatsuki zu retten.",
             genres: ["Action", "Fighting-Shounen", "Abenteuer", "Ger Dub"],
             seasons: [
@@ -281,7 +281,7 @@ extension Anime {
         ),
         Anime(
             title: "Black Clover",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx97940-1n5s04443aG0.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/black-clover-062s4ivc?format=jpg"),
             synopsis: "Asta ohne eigene Magie erhält ein seltenes fünfblättriges Grimoire und will König der Magier werden.",
             genres: ["Action", "Fighting-Shounen", "Fantasy", "Ger Dub"],
             seasons: [
@@ -293,7 +293,7 @@ extension Anime {
         ),
         Anime(
             title: "Hunter x Hunter",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11061-sIpBzpFmmsJv.png"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/hunter-x-hunter-jaa67h2w?format=jpg"),
             synopsis: "Gon Freecss will Hunter werden, um seinen legendären Vater Ging zu finden, begleitet von Killua, Kurapika und Leorio.",
             genres: ["Abenteuer", "Fighting-Shounen", "Fantasy", "Ger Dub"],
             seasons: [
@@ -301,11 +301,11 @@ extension Anime {
             ],
             rank: 13,
             hasGermanDub: true,
-            url: "/anime/hunter-x-hunter-2011"
+            url: "/anime/hunter-x-hunter"
         ),
         Anime(
             title: "Spy x Family",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140960-vNeG78eNyuVo.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/spy-x-family-aw5gy7rb?format=jpg"),
             synopsis: "Ein Meisterspion, eine Auftragskillerin und ein gedankenlesendes Mädchen gründen eine ungewöhnliche Scheinfamilie.",
             genres: ["Komödie", "Action", "Slice-of-Life", "Ger Dub"],
             seasons: [
@@ -317,7 +317,7 @@ extension Anime {
         ),
         Anime(
             title: "Blue Lock",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137822-790j0b89f0jH.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/blue-lock-xlafdpld?format=jpg"),
             synopsis: "300 Nachwuchsstürmer kämpfen in einer radikalen Trainingsanstalt darum, Japans bester Egoist zu werden.",
             genres: ["Sport", "Drama", "Fighting-Shounen", "Ger Dub"],
             seasons: [
@@ -329,7 +329,7 @@ extension Anime {
         ),
         Anime(
             title: "Fullmetal Alchemist: Brotherhood",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5114-1m0m3c582b1r.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/fullmetal-alchemist-brotherhood-ughboopg?format=jpg"),
             synopsis: "Zwei alchemistische Brüder suchen nach dem Stein der Weisen, um ihre durch verbotene Alchemie verlorenen Körper wiederherzustellen.",
             genres: ["Action", "Abenteuer", "Fantasy", "Ger Dub"],
             seasons: [
@@ -341,7 +341,7 @@ extension Anime {
         ),
         Anime(
             title: "Cyberpunk: Edgerunners",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120377-p4g6g7m0v1r2.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/cyberpunk-edgerunners-xet9nm2n?format=jpg"),
             synopsis: "In Night City versucht David Martinez nach einem Schicksalsschlag als gesetzloser Söldner (Edgerunner) zu überleben.",
             genres: ["Action", "Sci-Fi", "Drama", "Ger Dub"],
             seasons: [
@@ -353,7 +353,7 @@ extension Anime {
         ),
         Anime(
             title: "Vinland Saga",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101348-7b901h67g5f4.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/vinland-saga-sxch1jlc?format=jpg"),
             synopsis: "Thorfinn wächst unter den Wikingern auf, die seinen Vater ermordet haben, angetrieben vom Durst nach Vergeltung.",
             genres: ["Action", "Abenteuer", "Drama", "Ger Dub"],
             seasons: [
@@ -365,7 +365,7 @@ extension Anime {
         ),
         Anime(
             title: "Tokyo Ghoul",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20605-4gLCoWbO684P.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/tokyo-ghoul-gv228823?format=jpg"),
             synopsis: "Ken Kaneki überlebt den Angriff eines Ghouls und muss als Halb-Ghoul zwischen zwei Welten seinen Platz finden.",
             genres: ["Horror", "Action", "Psychodrama", "Ger Dub"],
             seasons: [
@@ -377,7 +377,7 @@ extension Anime {
         ),
         Anime(
             title: "Sword Art Online",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11757-Q95e0c5e9m2v.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/sword-art-online-5oap4u0b?format=jpg"),
             synopsis: "Zehntausend Spieler sind in einem VRMMO gefangen, in dem ein Game Over im Spiel den Tod in der Wirklichkeit bedeutet.",
             genres: ["Action", "Fantasy", "Sci-Fi", "Ger Dub"],
             seasons: [
@@ -389,7 +389,7 @@ extension Anime {
         ),
         Anime(
             title: "Mushoku Tensei: Jobless Reincarnation",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108465-9b8r5g67h3e2.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/mushoku-tensei-jobless-reincarnation-h85erjkt?format=jpg"),
             synopsis: "Ein arbeitsloser Einsiedler wird in eine magische Welt als Rudeus Greyrat wiedergeboren und nutzt seine zweite Chance.",
             genres: ["Fantasy", "Abenteuer", "Drama", "Ger Dub"],
             seasons: [
@@ -397,11 +397,11 @@ extension Anime {
             ],
             rank: 21,
             hasGermanDub: true,
-            url: "/anime/mushoku-tensei-isekai-ittara-honki-dasu"
+            url: "/anime/mushoku-tensei-jobless-reincarnation"
         ),
         Anime(
             title: "Re:ZERO - Starting Life in Another World",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21355-6b5v4c78a9g0.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/rezero-starting-life-in-another-world-oahb0f2y?format=jpg"),
             synopsis: "Subaru Natsuki wird in eine fremde Welt beschworen und erhält die Fähigkeit 'Rückkehr durch den Tod'.",
             genres: ["Fantasy", "Drama", "Psychodrama", "Ger Dub"],
             seasons: [
@@ -413,7 +413,7 @@ extension Anime {
         ),
         Anime(
             title: "Haikyu!!",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20464-E5z5PqgW853O.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/haikyu-vyddfog8?format=jpg"),
             synopsis: "Shoyo Hinata strebt danach, trotz geringer Körpergröße an der Karasuno Highschool zum Volleyball-Ass aufzusteigen.",
             genres: ["Sport", "Komödie", "Fighting-Shounen", "Ger Dub"],
             seasons: [
@@ -425,7 +425,7 @@ extension Anime {
         ),
         Anime(
             title: "Hell's Paradise",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx128893-b68y9r24b7q5.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/hells-paradise-y4ydsbph?format=jpg"),
             synopsis: "Gabimaru der Seelenlose sucht auf einer tödlichen Insel voller Mysterien nach dem Elixier des ewigen Lebens.",
             genres: ["Action", "Fantasy", "Mystery", "Ger Dub"],
             seasons: [
@@ -437,7 +437,7 @@ extension Anime {
         ),
         Anime(
             title: "Classroom of the Elite",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98659-1m9e0m88m2f8.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/classroom-of-the-elite-kpmvwyda?format=jpg"),
             synopsis: "An einer Elite-Schule zählt nur der Leistungserfolg. Der unauffällige Kiyotaka Ayanokoji steuert die Klasse 1-D im Verborgenen.",
             genres: ["Psychodrama", "Drama", "Mystery", "Ger Dub"],
             seasons: [
@@ -449,7 +449,7 @@ extension Anime {
         ),
         Anime(
             title: "Kaiju No. 8",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx153288-7f6h5j4k3l2m.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/kaiju-no-8-6plhetd8?format=jpg"),
             synopsis: "Kafka Hibino träumte davon, den Verteidigungskräften beizutreten – und verwandelt sich plötzlich selbst in ein Monster mit Rang 8.",
             genres: ["Action", "Sci-Fi", "Fighting-Shounen", "Ger Dub"],
             seasons: [
@@ -461,7 +461,7 @@ extension Anime {
         ),
         Anime(
             title: "Mashle: Magic and Muscles",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151801-4j4g6h59d7b2.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/mashle-magic-and-muscles-lznfh9uy?format=jpg"),
             synopsis: "In einer Welt voller Magie besitzt Mash Burnedead keine Zauberkraft, löst aber alle Prüfungen mit roher Muskelkraft und Windbeuteln.",
             genres: ["Komödie", "Fantasy", "Action", "Ger Dub"],
             seasons: [
@@ -473,7 +473,7 @@ extension Anime {
         ),
         Anime(
             title: "Steins;Gate",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx9253-2h0v3c859d0r.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/steinsgate-q7k3mmzg?format=jpg"),
             synopsis: "Ein exzentrischer Erfinder schickt Nachrichten in die Vergangenheit und löst eine Kaskade alternativer Weltlinien aus.",
             genres: ["Sci-Fi", "Psychodrama", "Thriller", "Ger Dub"],
             seasons: [
@@ -485,7 +485,7 @@ extension Anime {
         ),
         Anime(
             title: "Code Geass",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1575-2g04m7463v2p.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/code-geass-lelouch-of-the-rebellion-dw84egip?format=jpg"),
             synopsis: "Lelouch vi Britannia erhält das Geass der absoluten Gehorsamkeit und stürzt als Revolutionär Zero ein Weltreich.",
             genres: ["Action", "Sci-Fi", "Drama", "Mecha", "Ger Dub"],
             seasons: [
@@ -493,11 +493,11 @@ extension Anime {
             ],
             rank: 29,
             hasGermanDub: true,
-            url: "/anime/code-geass"
+            url: "/anime/code-geass-lelouch-of-the-rebellion"
         ),
         Anime(
             title: "Oshi no Ko",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx150672-8d7f6g5h4j3k.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/oshi-no-ko-zm33yucx?format=jpg"),
             synopsis: "Ein Arzt wird als Kind seines Lieblings-Idols Ai Hoshino wiedergeboren und deckt die dunklen Seiten des Showbusiness auf.",
             genres: ["Drama", "Mystery", "Psychodrama", "Ger Dub"],
             seasons: [
@@ -505,11 +505,11 @@ extension Anime {
             ],
             rank: 30,
             hasGermanDub: true,
-            url: "/anime/mein-star-oshi-no-ko"
+            url: "/anime/oshi-no-ko"
         ),
         Anime(
             title: "DanMachi",
-            posterURL: URL(string: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20920-5g6h7j8k9l0m.jpg"),
+            posterURL: URL(string: "https://aniworld.to/media/images/channel/desktop/danmachi-is-it-wrong-to-try-to-pick-up-girls-in-a-dungeon-0gihwny0?format=jpg"),
             synopsis: "Bell Cranel erkundet gefährliche Dungeons für seine Göttin Hestia, um ein wahrer Held zu werden.",
             genres: ["Action", "Abenteuer", "Fantasy", "Ger Dub"],
             seasons: [
@@ -517,7 +517,7 @@ extension Anime {
             ],
             rank: 31,
             hasGermanDub: true,
-            url: "/anime/danmachi"
+            url: "/anime/danmachi-is-it-wrong-to-try-to-pick-up-girls-in-a-dungeon"
         )
     ]
 }
@@ -602,4 +602,99 @@ public struct EpisodeProgress: Codable {
     public let positionSeconds: Double
     public let durationSeconds: Double
     public let updatedAt: Date
+}
+
+public struct NewEpisodeItem: Identifiable, Hashable, Codable {
+    public let id: String
+    public let title: String
+    public let seriesPath: String
+    public let episodePath: String
+    public let season: Int
+    public let episode: Int
+    public let timestamp: String
+    public let weekday: String
+    public let languageLabel: String
+    public let isGermanDub: Bool
+    public let posterURL: URL?
+
+    public init(
+        title: String,
+        seriesPath: String,
+        episodePath: String,
+        season: Int,
+        episode: Int,
+        timestamp: String,
+        weekday: String,
+        languageLabel: String,
+        isGermanDub: Bool,
+        posterURL: URL? = nil
+    ) {
+        self.id = "\(episodePath)-\(timestamp)-\(languageLabel)"
+        self.title = title
+        self.seriesPath = seriesPath
+        self.episodePath = episodePath
+        self.season = season
+        self.episode = episode
+        self.timestamp = timestamp
+        self.weekday = weekday
+        self.languageLabel = languageLabel
+        self.isGermanDub = isGermanDub
+        self.posterURL = posterURL
+    }
+}
+
+public struct CalendarEntry: Identifiable, Hashable, Codable {
+    public let id: String
+    public let date: String
+    public let time: String
+    public let title: String
+    public let seriesPath: String
+    public let season: Int
+    public let episode: Int
+    public let released: Bool
+    public let languageLabel: String
+    public let languageId: Int
+    public let posterURL: URL?
+
+    public var isGermanDub: Bool { languageId == 1 }
+
+    public var shortLanguageTag: String {
+        switch languageId {
+        case 1: return "GER DUB"
+        case 3: return "GER SUB"
+        case 2: return "ENG SUB"
+        default: return languageLabel.isEmpty ? "SUB" : languageLabel
+        }
+    }
+
+    public init(
+        date: String,
+        time: String,
+        title: String,
+        seriesPath: String,
+        season: Int,
+        episode: Int,
+        released: Bool,
+        languageLabel: String,
+        languageId: Int,
+        posterURL: URL? = nil
+    ) {
+        self.id = "\(date)-\(time)-\(seriesPath)-s\(season)e\(episode)-\(languageId)"
+        self.date = date
+        self.time = time
+        self.title = title
+        self.seriesPath = seriesPath
+        self.season = season
+        self.episode = episode
+        self.released = released
+        self.languageLabel = languageLabel
+        self.languageId = languageId
+        self.posterURL = posterURL
+    }
+}
+
+public struct CalendarDay: Identifiable, Hashable, Codable {
+    public var id: String { date }
+    public let date: String
+    public let entries: [CalendarEntry]
 }

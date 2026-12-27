@@ -63,10 +63,9 @@ final class PlayerViewModel: ObservableObject {
             print("Failed to set audio session category: \(error)")
         }
         
-        // Pass standard browser headers so Vidmoly / VOE CDN doesn't block AVPlayer with 403 Forbidden
+        // Pass matching browser User-Agent without forcing aniworld.to Referer on third-party video CDNs
         let headers: [String: String] = [
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-            "Referer": "https://aniworld.to/"
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
         ]
         let asset = AVURLAsset(url: url, options: ["AVURLAssetHTTPHeaderFieldsKey": headers])
         let playerItem = AVPlayerItem(asset: asset)
@@ -181,8 +180,7 @@ final class PlayerViewModel: ObservableObject {
             if let nextStreamUrl = try? await AniworldEngine.shared.resolveStream(episodeUrl: nextEp.path) {
                 await MainActor.run {
                     let headers: [String: String] = [
-                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-                        "Referer": "https://aniworld.to/"
+                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
                     ]
                     let asset = AVURLAsset(url: nextStreamUrl, options: ["AVURLAssetHTTPHeaderFieldsKey": headers])
                     let newItem = AVPlayerItem(asset: asset)

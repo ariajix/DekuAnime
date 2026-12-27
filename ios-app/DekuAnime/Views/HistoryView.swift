@@ -3,6 +3,15 @@ import SwiftUI
 // MARK: - View
 
 struct HistoryView: View {
+    var body: some View {
+        NavigationStack {
+            HistoryContentView()
+                .navigationTitle("Verlauf & Fortsetzen")
+        }
+    }
+}
+
+struct HistoryContentView: View {
     @ObservedObject private var storage = StorageService.shared
     @State private var showClearAlert = false
     @State private var selectedPlayerItem: HistoryPlayerItem? = nil
@@ -22,83 +31,87 @@ struct HistoryView: View {
     }
     
     var body: some View {
-        NavigationStack {
-            Group {
-                if storage.history.isEmpty {
-                    VStack(spacing: 16) {
-                        Spacer()
-                        Image(systemName: "clock.arrow.circlepath")
-                            .font(.system(size: 48))
-                            .foregroundColor(.gray)
-                        Text("Noch kein Verlauf vorhanden")
-                            .font(.headline)
-                            .foregroundColor(.white)
-                        Text("Starte eine Episode, um sie hier fortzusetzen.")
-                            .font(.subheadline)
-                            .foregroundColor(.gray)
-                        Spacer()
+        VStack(spacing: 0) {
+            if !storage.history.isEmpty {
+                HStack {
+                    Text("\(storage.history.count) Episoden")
+                        .font(.caption)
+                        .foregroundColor(.gray)
+                    Spacer()
+                    Button(role: .destructive) {
+                        showClearAlert = true
+                    } label: {
+                        Text("Verlauf leeren")
+                            .font(.caption.bold())
+                            .foregroundColor(.red)
                     }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                } else {
-                    List {
-                        ForEach(storage.history) { entry in
-                            HistoryRow(entry: entry) {
-                                resumeEpisode(entry)
-                            }
-                            .listRowBackground(Color(hex: "#101216"))
-                            .listRowSeparatorTint(Color.white.opacity(0.1))
+                }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 8)
+            }
+
+            if storage.history.isEmpty {
+                VStack(spacing: 16) {
+                    Spacer()
+                    Image(systemName: "clock.arrow.circlepath")
+                        .font(.system(size: 48))
+                        .foregroundColor(.gray)
+                    Text("Noch kein Verlauf vorhanden")
+                        .font(.headline)
+                        .foregroundColor(.white)
+                    Text("Starte eine Episode, um sie hier fortzusetzen.")
+                        .font(.subheadline)
+                        .foregroundColor(.gray)
+                    Spacer()
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                List {
+                    ForEach(storage.history) { entry in
+                        HistoryRow(entry: entry) {
+                            resumeEpisode(entry)
                         }
-                    }
-                    .listStyle(.plain)
-                }
-            }
-            .navigationTitle("Verlauf & Fortsetzen")
-            .background(Color(hex: "#090B10").ignoresSafeArea())
-            .toolbar {
-                if !storage.history.isEmpty {
-                    ToolbarItem(placement: .navigationBarTrailing) {
-                        Button(role: .destructive) {
-                            showClearAlert = true
-                        } label: {
-                            Text("Leeren")
-                                .foregroundColor(.red)
-                        }
+                        .listRowBackground(Color(hex: "#101216"))
+                        .listRowSeparatorTint(Color.white.opacity(0.1))
                     }
                 }
+                .listStyle(.plain)
+                .scrollContentBackground(.hidden)
             }
-            .alert("Verlauf leeren", isPresented: $showClearAlert) {
-                Button("Abbrechen", role: .cancel) {}
-                Button("Leeren", role: .destructive) {
-                    withAnimation {
-                        storage.clearHistory()
-                    }
-                }
-            } message: {
-                Text("Möchtest du wirklich den gesamten Verlauf löschen?")
-            }
-            .overlay {
-                if isResolving {
-                    ZStack {
-                        Color.black.opacity(0.7).ignoresSafeArea()
-                        ProgressView("Lade Stream...")
-                            .tint(Color(hex: "#10B981"))
-                            .foregroundColor(.white)
-                    }
+        }
+        .background(Color(hex: "#090B10").ignoresSafeArea())
+        .alert("Verlauf leeren", isPresented: $showClearAlert) {
+            Button("Abbrechen", role: .cancel) {}
+            Button("Leeren", role: .destructive) {
+                withAnimation {
+                    storage.clearHistory()
                 }
             }
-            .fullScreenCover(item: $selectedPlayerItem) { item in
-                PlayerView(
-                    url: item.streamURL,
-                    animeTitle: item.animeTitle,
-                    episodeTitle: item.episodeTitle,
-                    posterUrl: item.posterUrl,
-                    seriesUrl: item.seriesUrl,
-                    episodeUrl: item.episodeUrl,
-                    seasonNumber: item.seasonNumber,
-                    episodeNumber: item.episodeNumber,
-                    initialTime: item.position
-                )
+        } message: {
+            Text("Möchtest du wirklich den gesamten Verlauf löschen?")
+        }
+        .overlay {
+            if isResolving {
+                ZStack {
+                    Color.black.opacity(0.7).ignoresSafeArea()
+                    ProgressView("Lade Stream...")
+                        .tint(Color(hex: "#10B981"))
+                        .foregroundColor(.white)
+                }
             }
+        }
+        .fullScreenCover(item: $selectedPlayerItem) { item in
+            PlayerView(
+                url: item.streamURL,
+                animeTitle: item.animeTitle,
+                episodeTitle: item.episodeTitle,
+                posterUrl: item.posterUrl,
+                seriesUrl: item.seriesUrl,
+                episodeUrl: item.episodeUrl,
+                seasonNumber: item.seasonNumber,
+                episodeNumber: item.episodeNumber,
+                initialTime: item.position
+            )
         }
     }
     

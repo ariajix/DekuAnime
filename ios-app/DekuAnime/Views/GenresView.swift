@@ -313,7 +313,12 @@ struct GenresView: View {
                     ScrollView {
                         LazyVGrid(columns: animeColumns, spacing: 12) {
                             ForEach(viewModel.animeList) { anime in
-                                let targetAnime = Anime.curatedList.first(where: { $0.url == anime.url || $0.title.localizedCaseInsensitiveContains(anime.title) }) ?? Anime(title: anime.title, posterURL: anime.imageURL, hasGermanDub: anime.isGermanDub, url: anime.url)
+                                let targetAnime = Anime(
+                                    title: anime.title,
+                                    posterURL: anime.imageURL,
+                                    hasGermanDub: anime.isGermanDub,
+                                    url: anime.url
+                                )
                                 NavigationLink(destination: DetailView(anime: targetAnime)) {
                                     GenreAnimeCardView(anime: anime)
                                 }

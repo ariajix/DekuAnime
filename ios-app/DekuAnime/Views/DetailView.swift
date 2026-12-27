@@ -353,9 +353,7 @@ struct DetailView: View {
             }
         } catch {
             await MainActor.run {
-                self.playerURL = URL(string: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4")
                 self.isResolvingStream = false
-                self.showPlayer = true
             }
         }
     }
