@@ -225,7 +225,39 @@ struct GenresView: View {
     
     var body: some View {
         NavigationStack {
-            VStack(spacing: 14) {
+            VStack(alignment: .leading, spacing: 12) {
+                // Unified Compact Header (matches Bibliothek & Kalender)
+                HStack(alignment: .center) {
+                    Text("Genres")
+                        .font(.title2.bold())
+                        .foregroundColor(.white)
+                    Spacer()
+                    Button {
+                        withAnimation(.easeInOut(duration: 0.18)) {
+                            viewModel.germanDubOnly.toggle()
+                            viewModel.toggleGermanDub()
+                        }
+                    } label: {
+                        HStack(spacing: 5) {
+                            Image(systemName: viewModel.germanDubOnly ? "checkmark.circle.fill" : "circle")
+                                .font(.caption.bold())
+                            Text("Nur Ger Dub")
+                                .font(.caption.bold())
+                        }
+                        .foregroundColor(viewModel.germanDubOnly ? .black : .white.opacity(0.85))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(viewModel.germanDubOnly ? Color(hex: "#10B981") : Color(hex: "#141824"))
+                        .cornerRadius(10)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 10)
+                                .stroke(viewModel.germanDubOnly ? Color(hex: "#10B981") : Color.white.opacity(0.08), lineWidth: 1)
+                        )
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 6)
+
                 // MARK: - Dropdown Header Button
                 Button(action: {
                     withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
@@ -236,23 +268,23 @@ struct GenresView: View {
                         Image(systemName: "square.grid.2x2.fill")
                             .foregroundColor(Color(hex: "#10B981"))
                         Text(viewModel.selectedGenre.isEmpty ? "Genre wählen" : viewModel.selectedGenre)
-                            .font(.headline)
+                            .font(.subheadline.bold())
                             .foregroundColor(.white)
                         Spacer()
                         Image(systemName: isDropdownExpanded ? "chevron.up" : "chevron.down")
-                            .font(.system(size: 14, weight: .bold))
+                            .font(.system(size: 13, weight: .bold))
                             .foregroundColor(Color(hex: "#10B981"))
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
-                    .background(Color(hex: "#141519"))
-                    .cornerRadius(12)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 11)
+                    .background(Color(hex: "#141824"))
+                    .cornerRadius(10)
                     .overlay(
-                        RoundedRectangle(cornerRadius: 12)
+                        RoundedRectangle(cornerRadius: 10)
                             .stroke(Color(hex: "#10B981").opacity(0.35), lineWidth: 1)
                     )
                 }
-                .padding(.horizontal)
+                .padding(.horizontal, 16)
                 
                 // MARK: - Dropdown Content (Animated 2-Column Grid)
                 if isDropdownExpanded {
@@ -292,23 +324,12 @@ struct GenresView: View {
                     .transition(.opacity.combined(with: .move(edge: .top)))
                 }
                 
-                // MARK: German Dub Filter
-                Toggle(isOn: $viewModel.germanDubOnly) {
-                    Text("Nur Ger Dub")
-                        .foregroundColor(.white)
-                }
-                .toggleStyle(SwitchToggleStyle(tint: Color(hex: "#10B981")))
-                .padding(.horizontal)
-                .onChange(of: viewModel.germanDubOnly) { _ in
-                    viewModel.toggleGermanDub()
-                }
-                
                 // MARK: Anime Grid
                 if viewModel.animeList.isEmpty && viewModel.isLoading {
                     ProgressView()
                         .progressViewStyle(CircularProgressViewStyle(tint: Color(hex: "#10B981")))
-                        .scaleEffect(1.5)
-                        .padding()
+                        .scaleEffect(1.3)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     ScrollView {
                         LazyVGrid(columns: animeColumns, spacing: 12) {
@@ -322,9 +343,10 @@ struct GenresView: View {
                                 NavigationLink(destination: DetailView(anime: targetAnime)) {
                                     GenreAnimeCardView(anime: anime)
                                 }
+                                .buttonStyle(.plain)
                             }
                         }
-                        .padding(.horizontal)
+                        .padding(.horizontal, 16)
                         
                         // MARK: Load More Button
                         if viewModel.hasMore {
@@ -336,20 +358,22 @@ struct GenresView: View {
                                         .progressViewStyle(CircularProgressViewStyle(tint: .white))
                                 } else {
                                     Text("Weitere laden")
-                                        .font(.headline)
-                                        .foregroundColor(.white)
-                                        .padding()
+                                        .font(.subheadline.bold())
+                                        .foregroundColor(.black)
+                                        .padding(.vertical, 12)
                                         .frame(maxWidth: .infinity)
                                         .background(Color(hex: "#10B981"))
-                                        .cornerRadius(8)
+                                        .cornerRadius(10)
                                 }
                             }
-                            .padding()
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 12)
                         }
                     }
                 }
             }
-            .navigationTitle("Genres")
+            .navigationTitle("")
+            .navigationBarHidden(true)
             .background(Color(hex: "#090B10").ignoresSafeArea())
         }
         .accentColor(Color(hex: "#10B981"))

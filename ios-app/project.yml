@@ -18,8 +18,8 @@ targets:
       properties:
         CFBundleDisplayName: "Deku Anime"
         CFBundleIdentifier: "com.deku.anime"
-        CFBundleShortVersionString: "1.2.0"
-        CFBundleVersion: "3"
+        CFBundleShortVersionString: "1.2.1"
+        CFBundleVersion: "4"
         LSRequiresIPhoneOS: true
         UILaunchScreen: {}
         UIBackgroundModes: ["audio"]

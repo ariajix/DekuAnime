@@ -2,7 +2,7 @@ import SwiftUI
 import Combine
 
 enum SearchFilter: String, CaseIterable, Identifiable {
-    case all = "All"
+    case all = "Alle"
     case gerDub = "Ger Dub"
     
     var id: String { rawValue }
@@ -98,6 +98,7 @@ class SearchViewModel: ObservableObject {
 
 struct SearchView: View {
     @StateObject private var vm = SearchViewModel()
+    private let accent = Color(hex: "#10B981")
     private let columns = [
         GridItem(.flexible(), spacing: 10),
         GridItem(.flexible(), spacing: 10),
@@ -106,41 +107,74 @@ struct SearchView: View {
     
     var body: some View {
         NavigationStack {
-            VStack(spacing: 8) {
-                HStack {
+            VStack(alignment: .leading, spacing: 12) {
+                // Unified Compact Header (matches Bibliothek, Kalender & Genres)
+                Text("Suche")
+                    .font(.title2.bold())
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 16)
+                    .padding(.top, 6)
+
+                // Search Input
+                HStack(spacing: 10) {
                     Image(systemName: "magnifyingglass")
-                        .foregroundStyle(.secondary)
-                    TextField("Search anime...", text: $vm.query)
-                        .foregroundColor(.primary)
+                        .foregroundColor(accent)
+                    TextField("Anime suchen...", text: $vm.query)
+                        .foregroundColor(.white)
                         .disableAutocorrection(true)
                         .textInputAutocapitalization(.never)
                     if !vm.query.isEmpty {
                         Button(action: { vm.clear() }) {
                             Image(systemName: "xmark.circle.fill")
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.gray)
                         }
                     }
                 }
-                .padding(8)
-                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 10))
+                .padding(.horizontal, 14)
+                .padding(.vertical, 11)
+                .background(Color(hex: "#141824"))
+                .cornerRadius(10)
                 .overlay(
                     RoundedRectangle(cornerRadius: 10)
-                        .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                        .stroke(Color.white.opacity(0.08), lineWidth: 1)
                 )
-                .padding(.horizontal)
+                .padding(.horizontal, 16)
                 
-                Picker("Filter", selection: $vm.filter) {
+                // Unified Pill Filter Switch (matches Bibliothek | Verlauf)
+                HStack(spacing: 8) {
                     ForEach(SearchFilter.allCases) { filter in
-                        Text(filter.rawValue).tag(filter)
+                        let isSelected = vm.filter == filter
+                        Button {
+                            withAnimation(.easeInOut(duration: 0.18)) {
+                                vm.filter = filter
+                            }
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(systemName: filter == .all ? "square.grid.2x2.fill" : "headphones")
+                                    .font(.caption.bold())
+                                Text(filter.rawValue)
+                                    .font(.subheadline.bold())
+                            }
+                            .foregroundColor(isSelected ? .black : .white.opacity(0.8))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 9)
+                            .background(isSelected ? accent : Color(hex: "#141824"))
+                            .cornerRadius(10)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 10)
+                                    .stroke(isSelected ? accent : Color.white.opacity(0.08), lineWidth: 1)
+                            )
+                        }
                     }
                 }
-                .pickerStyle(.segmented)
-                .padding(.horizontal)
+                .padding(.horizontal, 16)
                 
                 if vm.isLoading {
                     ProgressView()
-                        .scaleEffect(1.5)
-                        .padding()
+                        .tint(accent)
+                        .scaleEffect(1.3)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 20)
                 }
                 
                 ScrollView {
@@ -154,13 +188,17 @@ struct SearchView: View {
                             NavigationLink(destination: DetailView(anime: targetAnime)) {
                                 AnimeGridItem(anime: item)
                             }
+                            .buttonStyle(.plain)
                         }
                     }
-                    .padding(.horizontal)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 16)
                 }
+                .scrollDismissesKeyboard(.interactively)
             }
-            .navigationTitle("Search")
-            .background(Color.black.ignoresSafeArea())
+            .navigationTitle("")
+            .navigationBarHidden(true)
+            .background(Color(hex: "#090B10").ignoresSafeArea())
         }
         .preferredColorScheme(.dark)
     }
