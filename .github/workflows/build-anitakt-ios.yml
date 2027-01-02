@@ -1,0 +1,55 @@
+name: Build AniTakt iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master, main ]
+    paths:
+      - "anitakt-ios/**"
+      - ".github/workflows/build-anitakt-ios.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-anitakt-ios:
+    name: Build AniTakt iOS IPA
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: |
+          cd anitakt-ios
+          xcodegen generate
+
+      - name: Build and Package IPA
+        run: |
+          cd anitakt-ios
+          mkdir -p build/Payload
+
+          xcodebuild archive \
+            -project AniTakt.xcodeproj \
+            -scheme AniTakt \
+            -configuration Release \
+            -archivePath build/AniTakt.xcarchive \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+          cp -R build/AniTakt.xcarchive/Products/Applications/AniTakt.app build/Payload/
+          cd build
+          zip -qr AniTakt.ipa Payload
+          ls -lh AniTakt.ipa
+
+      - name: Upload AniTakt IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AniTakt-iOS-IPA
+          path: anitakt-ios/build/AniTakt.ipa
+          if-no-files-found: error
